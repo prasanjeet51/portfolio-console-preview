@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kumar Prasanjeet — Portfolio Console</title>
-<meta name="description" content="Kumar Prasanjeet — a builder with a curious mind, shipping real products with AI. Selected work, about, process and services.">
+<meta name="description" content="Kumar Prasanjeet — I build ordering and booking systems that small businesses run on. Two are live. Selected work, about, process, stack and case study.">
 <style>
 /* ============ Base ============ */
 *, *::before, *::after { box-sizing: border-box; }
@@ -418,7 +418,6 @@ a { color: var(--orange); }
   cursor: pointer;
 }
 .modal-close:hover { border-color: var(--orange); color: var(--orange); }
-.modal-title { margin: 0 34px 6px 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.01em; }
 .modal-subtitle { margin: 0 0 18px; color: var(--muted); }
 .modal-body p { line-height: 1.65; color: #D8D8D3; margin: 0 0 12px; }
 .modal-body p a, .modal-body li a { color: var(--accent); }
@@ -506,6 +505,69 @@ a { color: var(--orange); }
 .modal-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; }
 .process-list, .services-list { margin: 0; padding-left: 22px; line-height: 1.7; color: #D8D8D3; }
 .process-list li, .services-list li { margin-bottom: 8px; }
+.modal-body h3 {
+  margin: 18px 0 8px;
+  font: 600 11px ui-monospace, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.modal-body code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.9em;
+  background: #232327;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ---- About spec grid ---- */
+.spec{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0}
+.spec div{padding:12px 14px; border-radius:10px; background:#1b1b1e; border:1px solid #2a2a2e}
+.spec dt{font:500 10px ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:6px}
+.spec dd{margin:0; color:#e6e6ea}
+@media (max-width:640px){.spec{grid-template-columns:1fr}}
+
+/* ---- Stack panel groups ---- */
+.stack-group { margin: 0 0 18px; }
+.stack-group:last-child { margin-bottom: 0; }
+.stack-group h3 {
+  margin: 0 0 8px;
+  font: 600 11px ui-monospace, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.stack-note { margin: 14px 0 0; font-size: 0.85rem; color: var(--muted); }
+
+/* ---- Index key grid ---- */
+.index-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.index-key {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 6px 12px; border-radius: 12px; cursor: pointer;
+  background: #1b1b1e; border: 1px solid #2a2a2e; color: var(--page-text);
+  font: inherit; text-align: center;
+  transition: transform .15s, border-color .15s;
+}
+.index-key:hover { transform: translateY(-2px); border-color: var(--accent); }
+.index-key .index-glyph { font-size: 1.4rem; font-weight: 800; line-height: 1; color: var(--accent); }
+.index-key .index-label { font-size: 0.72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #c9c9ce; line-height: 1.3; }
+@media (max-width: 640px) { .index-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---- Project card actions (two buttons) ---- */
+.proj-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.proj-cta--secondary { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.proj-cta--secondary:active { transform: translateY(3px); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* ---- Copy-email button (Contact panel) ---- */
+.copy-email {
+  display: block; width: 100%; padding: 16px 18px; border-radius: 12px; cursor: pointer;
+  font: 700 1.05rem inherit; color: #111; background: var(--accent); border: 0;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 55%, #000);
+  transition: transform .1s, box-shadow .1s;
+  overflow-wrap: anywhere;
+}
+.copy-email:active { transform: translateY(3px); box-shadow: none; }
+.copy-email.copied { background: var(--green-leaf); box-shadow: 0 3px 0 #487A26; }
 
 /* ============ Responsive ============ */
 @media (max-width: 700px) {
@@ -543,17 +605,17 @@ a { color: var(--orange); }
       <button type="button" data-section="work" data-accent="#EC6426">Work</button>
       <button type="button" data-section="about" data-accent="#F8A91F">About</button>
       <button type="button" data-section="process" data-accent="#E8B77D">Process</button>
-      <button type="button" data-section="services" data-accent="#4E9A51">Services</button>
+      <button type="button" data-section="stack" data-accent="#4E9A51">Stack</button>
     </nav>
     <a class="contact-link" href="#contact">Let&rsquo;s Talk</a>
   </header>
 
   <main>
     <section class="intro" aria-labelledby="intro-heading">
-      <p class="availability"><span class="avail-dot" aria-hidden="true"></span>Available for work</p>
+      <p class="availability"><span class="avail-dot" aria-hidden="true"></span>Open to junior engineering roles, remote or relocation</p>
       <h1 id="intro-heading">Hi, I&rsquo;m <span id="display-name" class="display-name" contenteditable="true" spellcheck="false" title="Click to edit your display name">Kumar</span></h1>
       <p class="name-hint">Click your name to edit it &mdash; saved only in this browser.</p>
-      <p class="tagline">A builder with a curious mind, shipping real products with AI.</p>
+      <p class="tagline">I build ordering and booking systems that small businesses run on. Two are live.</p>
     </section>
 
     <section class="device-section" aria-label="Portfolio console">
@@ -579,42 +641,42 @@ a { color: var(--orange); }
         <button type="button" class="key key--top" data-destination="process" data-title="Process" data-desc="Understand, build, ship, improve." data-accent="#E8B77D" style="--face:#FDE3CF;--base:#CAA58A;--ink:#66271B;left:45.83%;top:49.32%;width:10.16%;height:12.70%;" aria-label="R — My process">
           <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">R</span><span class="key-sub">MY PROCESS</span></span></span>
         </button>
-        <button type="button" class="key key--top" data-destination="services" data-title="Services" data-desc="Data, websites, and automation." data-accent="#4E9A51" style="--face:#2E573A;--base:#193A23;--ink:#FDE3CF;left:58.85%;top:48.24%;width:10.16%;height:12.70%;" aria-label="T — What I do">
-          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">T</span><span class="key-sub">WHAT I DO</span></span></span>
+        <button type="button" class="key key--top" data-destination="stack" data-title="Stack" data-desc="What the two live sites are built with." data-accent="#4E9A51" style="--face:#2E573A;--base:#193A23;--ink:#FDE3CF;left:58.85%;top:48.24%;width:10.16%;height:12.70%;" aria-label="T — Stack">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">T</span><span class="key-sub">STACK</span></span></span>
         </button>
-        <button type="button" class="key key--top" data-destination="featured" data-title="Featured Project" data-desc="The Ghritam Cafe — WhatsApp ordering." data-accent="#72AC43" style="--face:#72AC43;--base:#487A26;--ink:#66271B;left:72.01%;top:47.17%;width:10.16%;height:12.70%;" aria-label="F — Featured project">
-          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">F</span><span class="key-sub">EXPLORE</span></span></span>
+        <button type="button" class="key key--top" data-destination="casestudy" data-title="Case Study" data-desc="How the Ghritam site shipped." data-accent="#72AC43" style="--face:#72AC43;--base:#487A26;--ink:#66271B;left:72.01%;top:47.17%;width:10.16%;height:12.70%;" aria-label="F — Case study">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">F</span><span class="key-sub">CASE STUDY</span></span></span>
         </button>
 
         <!-- Lower row: O L I O ★ -->
-        <button type="button" class="key key--small" data-destination="quickfacts" data-title="Quick Facts" data-desc="A little about me." data-accent="#E4A5CA" style="--face:#E4A5CA;--base:#B76F9B;--ink:#66271B;left:19.92%;top:71.19%;width:6.38%;height:10.55%;" aria-label="O — Quick facts">
-          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">O</span><span class="key-sub">A LITTLE ABOUT ME</span></span></span>
+        <button type="button" class="key key--small" data-action="github" data-title="GitHub" data-desc="My code, public on GitHub." data-accent="#E4A5CA" style="--face:#E4A5CA;--base:#B76F9B;--ink:#66271B;left:19.92%;top:71.19%;width:6.38%;height:10.55%;" aria-label="O — GitHub">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">O</span><span class="key-sub">GITHUB</span></span></span>
         </button>
-        <button type="button" class="key key--small" data-destination="casestudy" data-title="Case Study" data-desc="How Ghritam shipped." data-accent="#B07A5A" style="--face:#66271B;--base:#40150E;--ink:#FDE3CF;left:27.99%;top:70.51%;width:6.38%;height:10.55%;" aria-label="L — Case study">
-          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">L</span><span class="key-sub">THE PROCESS</span></span></span>
+        <button type="button" class="key key--small" data-action="live" data-title="Live" data-desc="The Ghritam site, live now." data-accent="#B07A5A" style="--face:#66271B;--base:#40150E;--ink:#FDE3CF;left:27.99%;top:70.51%;width:6.38%;height:10.55%;" aria-label="L — Live Ghritam site">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">L</span><span class="key-sub">LIVE</span></span></span>
         </button>
-        <button type="button" class="key key--small" data-destination="approach" data-title="My Approach" data-desc="Understand first. Verify each step." data-accent="#EC6426" style="--face:#EC6426;--base:#AD4017;--ink:#66271B;left:36.00%;top:69.92%;width:6.38%;height:10.55%;" aria-label="I — My approach">
-          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">I</span><span class="key-sub">MY APPROACH</span></span></span>
+        <button type="button" class="key key--small" data-destination="index" data-title="Index" data-desc="Every key on this console." data-accent="#EC6426" style="--face:#EC6426;--base:#AD4017;--ink:#66271B;left:36.00%;top:69.92%;width:6.38%;height:10.55%;" aria-label="I — Index">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">I</span><span class="key-sub">INDEX</span></span></span>
         </button>
-        <button type="button" class="key key--small" data-destination="contact" data-title="Say Hello" data-desc="Good design starts with hello." data-accent="#F8A91F" style="--face:#F8A91F;--base:#BC7512;--ink:#66271B;left:44.21%;top:69.24%;width:6.38%;height:10.55%;" aria-label="O — Say hello">
+        <button type="button" class="key key--small" data-destination="contact" data-title="Say Hello" data-desc="Hiring? Email me — I reply within a day." data-accent="#F8A91F" style="--face:#F8A91F;--base:#BC7512;--ink:#66271B;left:44.21%;top:69.24%;width:6.38%;height:10.55%;" aria-label="O — Say hello">
           <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">O</span><span class="key-sub">SAY HELLO</span></span></span>
         </button>
-        <button type="button" class="key key--small" data-destination="index" data-title="Explore my portfolio" data-desc="Everything in one place." data-accent="#E4A5CA" style="--face:#E4A5CA;--base:#B76F9B;--ink:#66271B;left:52.28%;top:68.55%;width:6.38%;height:10.55%;" aria-label="Portfolio — Index">
-          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">&#9733;</span><span class="key-sub">PORTFOLIO</span></span></span>
+        <button type="button" class="key key--small" data-action="resume" data-title="Resume" data-desc="Download my one-page resume (PDF)." data-accent="#E4A5CA" style="--face:#E4A5CA;--base:#B76F9B;--ink:#66271B;left:52.28%;top:68.55%;width:6.38%;height:10.55%;" aria-label="Resume — Download PDF">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">&#9733;</span><span class="key-sub">RESUME</span></span></span>
         </button>
 
         <!-- Long contact bar -->
-        <button type="button" class="key key--contact" data-destination="contact-scroll" data-title="Let's Talk" data-desc="Good design starts with hello." data-accent="#E8E8E8" style="--face:#252525;--base:#101010;--ink:#FFFFFF;left:61.72%;top:67.29%;width:24.35%;height:10.94%;" aria-label="Let's Talk — Contact">
+        <button type="button" class="key key--contact" data-destination="contact-scroll" data-title="Let's Talk" data-desc="Hiring? Email me — I reply within a day." data-accent="#E8E8E8" style="--face:#252525;--base:#101010;--ink:#FFFFFF;left:61.72%;top:67.29%;width:24.35%;height:10.94%;" aria-label="Let's Talk — Contact">
           <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">&#9166;</span><span class="key-contact-label">LET&rsquo;S TALK</span></span></span>
         </button>
       </div>
     </section>
 
-    <p class="credibility"><span><strong>2</strong> businesses online</span><span class="cred-sep" aria-hidden="true">&middot;</span><span><strong>3</strong> websites shipped</span></p>
+    <p class="credibility"><span><strong>2</strong> businesses online</span></p>
 
     <section class="contact" id="contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Good design starts with hello.</h2>
-      <p class="lede">Have a project in mind, a half-formed idea, or just want to say hi?</p>
+      <h2 id="contact-heading">Let&rsquo;s talk.</h2>
+      <p class="lede">Hiring? Email me and I&rsquo;ll reply within a day.</p>
       <a class="contact-email" href="mailto:prasanjeet1720@gmail.com">prasanjeet1720@gmail.com</a>
       <p class="contact-links">
         <a href="https://github.com/prasanjeet51" target="_blank" rel="noopener">GitHub</a>
@@ -626,11 +688,10 @@ a { color: var(--orange); }
   <footer class="site-footer">&copy; 2026 Kumar Prasanjeet &middot; Muzaffarpur, Bihar</footer>
 </div>
 
-<dialog class="modal" id="section-dialog" aria-labelledby="modal-title">
+<dialog class="modal" id="section-dialog" aria-labelledby="modal-strip-left">
   <div class="modal-inner">
     <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
     <div class="panel-strip"><span id="modal-strip-left"></span><span id="modal-strip-right"></span></div>
-    <h2 class="modal-title" id="modal-title"></h2>
     <p class="modal-subtitle" id="modal-subtitle"></p>
     <div class="modal-body" id="modal-body"></div>
   </div>
@@ -740,6 +801,8 @@ a { color: var(--orange); }
       scheduleRestore();
     });
     key.addEventListener("click", function () {
+      var action = key.getAttribute("data-action");
+      if (action) { doAction(action); return; }
       var dest = key.getAttribute("data-destination");
       if (dest === "contact-scroll") {
         goToContact();
@@ -752,18 +815,27 @@ a { color: var(--orange); }
   /* ================= Physical keyboard shortcuts =================
      Pressing a letter key triggers the matching on-screen keycap, so the
      console behaves like a real keyboard. "O" appears on three keycaps,
-     so it cycles through them in order. Ignored while typing the editable
-     display name, while a panel is open, or with a modifier held. */
+     so it cycles About -> GitHub -> Contact. "L" opens the live Ghritam
+     site. Ignored while typing the editable display name, while a panel
+     is open, or with a modifier held. The star key has no physical-key
+     equivalent; it is a keycap button only. */
   var LETTER_TO_DEST = {
     p: "work",
     r: "process",
-    t: "services",
-    f: "featured",
-    l: "casestudy",
-    i: "approach"
+    t: "stack",
+    f: "casestudy",
+    i: "index"
   };
-  var O_DESTS = ["about", "quickfacts", "contact"];
+  var O_CYCLE = ["about", "github", "contact"];
   var oCycle = 0;
+
+  function findKey(attr, value) {
+    var found = null;
+    keys.forEach(function (k) {
+      if (k.getAttribute(attr) === value) found = k;
+    });
+    return found;
+  }
 
   document.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -771,19 +843,18 @@ a { color: var(--orange); }
     var t = e.target;
     if (t && (t.isContentEditable || (t.closest && t.closest("[contenteditable='true']")) || t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
     var letter = (e.key || "").toLowerCase();
-    var dest = null;
+    var keyEl = null;
     if (letter === "o") {
-      dest = O_DESTS[oCycle % O_DESTS.length];
+      var entry = O_CYCLE[oCycle % O_CYCLE.length];
       oCycle += 1;
+      keyEl = entry === "github" ? findKey("data-action", "github") : findKey("data-destination", entry);
+    } else if (letter === "l") {
+      keyEl = findKey("data-action", "live");
     } else if (LETTER_TO_DEST[letter]) {
-      dest = LETTER_TO_DEST[letter];
+      keyEl = findKey("data-destination", LETTER_TO_DEST[letter]);
     } else {
       return;
     }
-    var keyEl = null;
-    keys.forEach(function (k) {
-      if (k.getAttribute("data-destination") === dest) keyEl = k;
-    });
     if (!keyEl) return;
     e.preventDefault();
     if (!reducedMotion) {
@@ -804,6 +875,26 @@ a { color: var(--orange); }
       // Focus after the scroll so keyboard users land on the address.
       setTimeout(function () { emailLink.focus({ preventScroll: true }); }, reducedMotion ? 0 : 450);
     }
+  }
+
+  /* Actions: some keys do something instead of opening a panel. */
+  function doAction(action) {
+    if (action === "github") {
+      window.open("https://github.com/prasanjeet51", "_blank", "noopener");
+    } else if (action === "live") {
+      window.open("https://prasanjeet51.github.io/the-ghritam-cafe-menu/", "_blank", "noopener");
+    } else if (action === "resume") {
+      downloadResume();
+    }
+  }
+
+  function downloadResume() {
+    var a = document.createElement("a");
+    a.href = "assets/kumar-prasanjeet-resume.pdf";
+    a.download = "kumar-prasanjeet-resume.pdf";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   }
 
   /* ================= Idle wave (mechanical pop) ================= */
@@ -840,8 +931,7 @@ a { color: var(--orange); }
   /* ================= Sections / modal ================= */
   var SECTIONS = {
     work: {
-      title: "Selected Work",
-      subtitle: "Live products I've designed and shipped.",
+      subtitle: "Live products I've built and shipped.",
       strip: "P / SELECTED WORK",
       count: "02 ENTRIES",
       accent: "#EC6426",
@@ -851,31 +941,34 @@ a { color: var(--orange); }
         '<img src="assets/ghritam.webp" alt="Ghritam Cafe ordering menu on a phone" loading="lazy"></a>' +
         '<div class="proj-body"><span class="proj-idx">01</span><h3>The Ghritam Cafe</h3>' +
         '<p>WhatsApp ordering for a family cafe in Muzaffarpur.</p>' +
-        '<ul class="chips"><li>105 items</li><li>Per-order UPI link</li><li>Delivery flow</li></ul>' +
-        '<a class="proj-cta" href="https://prasanjeet51.github.io/the-ghritam-cafe-menu" target="_blank" rel="noopener">Open live site ↗</a></div></article>' +
+        '<ul class="chips"><li>HTML</li><li>CSS</li><li>Vanilla JS</li><li>GitHub Pages</li></ul>' +
+        '<div class="proj-actions">' +
+        '<a class="proj-cta" href="https://prasanjeet51.github.io/the-ghritam-cafe-menu" target="_blank" rel="noopener">Open live site ↗</a>' +
+        '<a class="proj-cta proj-cta--secondary" href="https://github.com/prasanjeet51/the-ghritam-cafe-menu" target="_blank" rel="noopener">View code ↗</a></div></div></article>' +
         '<article class="proj">' +
         '<a class="proj-shot" href="https://mttbihar.com" target="_blank" rel="noopener">' +
         '<img src="assets/mtt.webp" alt="Mithila Tour and Travels cab booking form" loading="lazy"></a>' +
         '<div class="proj-body"><span class="proj-idx">02</span><h3>Mithila Tour and Travels</h3>' +
         '<p>Cab booking for Bihar — book on WhatsApp, no advance payment.</p>' +
-        '<ul class="chips"><li>8 city routes</li><li>WhatsApp booking</li><li>No advance payment</li></ul>' +
-        '<a class="proj-cta" href="https://mttbihar.com" target="_blank" rel="noopener">Open live site ↗</a></div></article>'
+        '<ul class="chips"><li>HTML</li><li>CSS</li><li>Vanilla JS</li><li>Nominatim API</li><li>Netlify</li></ul>' +
+        '<div class="proj-actions">' +
+        '<a class="proj-cta" href="https://mttbihar.com" target="_blank" rel="noopener">Open live site ↗</a>' +
+        '<a class="proj-cta proj-cta--secondary" href="https://github.com/prasanjeet51/mithila-tour-travels" target="_blank" rel="noopener">View code ↗</a></div></div></article>'
     },
     about: {
-      title: "About",
-      subtitle: "A data annotator with a curious mind.",
+      subtitle: "B.E. CSE 2025 — building toward a junior engineering role.",
       strip: "O / ABOUT ME",
       count: "01 PROFILE",
       accent: "#F8A91F",
       body:
-        '<p>I&rsquo;m Kumar Prasanjeet, a B.E. Computer Science graduate (2025) from Chandigarh University. I work as a Data Annotator in AI/ML data operations at Han Digital, and I build real products with AI &mdash; a cafe ordering system and a cab-booking site, both live and in use. I&rsquo;m from Muzaffarpur, Bihar, and I&rsquo;m working toward becoming a proper engineer who can work from anywhere.</p>' +
+        '<p>I&rsquo;m Kumar Prasanjeet, a B.E. Computer Science graduate (2025) from Chandigarh University. I build ordering and booking systems that small businesses run on — a cafe ordering site and a cab-booking site, both live and in use. I&rsquo;m working toward a junior engineering role, remote or relocation.</p>' +
+        '<dl class="spec"><div><dt>Base</dt><dd>Muzaffarpur, Bihar</dd></div><div><dt>Degree</dt><dd>B.E. CSE, Chandigarh University, 2025</dd></div><div><dt>Languages</dt><dd>Hindi, English</dd></div><div><dt>Now</dt><dd>Data Annotator, Han Digital</dd></div></dl>' +
         '<p class="modal-links">' +
         '<a href="https://github.com/prasanjeet51" target="_blank" rel="noopener">GitHub</a>' +
         '<a href="https://www.linkedin.com/in/kumar51" target="_blank" rel="noopener">LinkedIn</a>' +
         '<a href="mailto:prasanjeet1720@gmail.com">prasanjeet1720@gmail.com</a></p>'
     },
     process: {
-      title: "Process",
       subtitle: "How I build.",
       strip: "R / MY PROCESS",
       count: "04 STEPS",
@@ -883,118 +976,84 @@ a { color: var(--orange); }
       body:
         '<ol class="process-list">' +
         '<li>Understand the business first.</li>' +
-        '<li>Build with AI, checking each step.</li>' +
+        '<li>I specify what to build; the code is written with AI assistance. I read it and verify it against the live site, and I am learning to explain it line by line.</li>' +
         '<li>Ship it live.</li>' +
-        '<li>Then improve it from real use.</li>' +
+        '<li>Then improve it from real use. I read the code I ship.</li>' +
         '</ol>'
     },
-    services: {
-      title: "Services",
-      subtitle: "What I do.",
-      strip: "T / WHAT I DO",
-      count: "03 SERVICES",
+    stack: {
+      subtitle: "What the two live sites are built with.",
+      strip: "T / STACK",
+      count: "02 GROUPS",
       accent: "#4E9A51",
       body:
+        '<div class="stack-group"><h3>Shipped with</h3>' +
         '<ul class="services-list">' +
-        '<li>AI data annotation and quality checks (labelling, verification, content review).</li>' +
-        '<li>Building websites that take orders and bookings.</li>' +
-        '<li>Automating the repetitive parts &mdash; WhatsApp ordering, payments, delivery.</li>' +
-        '</ul>'
+        '<li>HTML, CSS, vanilla JavaScript — no framework, no build step, no backend.</li>' +
+        '<li>GitHub Pages (Ghritam) and Netlify (MTT) for hosting.</li>' +
+        '<li>OpenStreetMap Nominatim API for location autocomplete and reverse geocoding (MTT).</li>' +
+        '<li>WhatsApp deep links (wa.me) for orders and bookings; Google Fonts for type.</li>' +
+        '</ul></div>' +
+        '<div class="stack-group"><h3>Learning</h3>' +
+        '<ul class="services-list">' +
+        '<li>SQL and Python — the data-analyst sprint (joins, GROUP BY, window functions).</li>' +
+        '<li>AI engineering — building with OpenRouter models and reading the shipped code.</li>' +
+        '</ul></div>' +
+        '<p class="stack-note">[DRAFT — Liam, confirm the &ldquo;Learning&rdquo; list is right before a hirer reads it.]</p>'
     },
-    featured: {
-      title: "Featured Project",
-      subtitle: "The Ghritam Cafe — ordering on WhatsApp.",
-      strip: "F / FEATURED PROJECT",
+    casestudy: {
+      subtitle: "The Ghritam Cafe — a direct ordering channel, no backend.",
+      strip: "F / CASE STUDY",
       count: "01 PROJECT",
       accent: "#72AC43",
       body:
-        '<p>The Ghritam Cafe is a family cafe in Muzaffarpur. I built its ordering flow so customers can order on WhatsApp and pay with a per-order UPI link — no app, no sign-up.</p>' +
+        '<p><strong>The problem.</strong> The cafe&rsquo;s orders came through Swiggy and Zomato, which take about a third of the bill in commission, and it had no direct ordering channel of its own. Customers had no way to order direct at counter prices.</p>' +
+        '<p><strong>The build.</strong> A 105-item menu site with a cart. Customers browse, add to cart, and place the order on WhatsApp — the order text is prefilled. The cafe confirms on WhatsApp and sends a UPI payment link for the exact amount.</p>' +
+        '<p>The ledger (manual billing and expenses in a red ledger book) is a separate problem and is not addressed by this site.</p>' +
+        '<h3>Decisions</h3>' +
         '<ol class="process-list">' +
-        '<li>Browse the 105-item menu and add to cart.</li>' +
-        '<li>Place the order on WhatsApp — the order text is prefilled.</li>' +
-        '<li>Pay with a UPI link for the exact bill amount.</li>' +
-        '<li>The cafe confirms and arranges delivery.</li>' +
+        '<li><strong>Why WhatsApp ordering, not a backend with an order database.</strong> No server to run or pay for — near-zero cost. The cafe already runs on WhatsApp. Orders are ephemeral, so there is nothing worth storing, and no backend means no order-database bugs.</li>' +
+        '<li><strong>How the 105-item menu is stored and rendered.</strong> A plain <code>var ITEMS = [...]</code> JavaScript array in menu.html, plus category and add-on arrays. It is rendered client-side by renderMenu()/cardHTML(), with search and filter in JS. No CMS, no database — updating the menu means editing the array.</li>' +
+        '<li><strong>How the order reaches the cafe.</strong> The cart totals in JS (totals()), and tapping order builds a prefilled WhatsApp message (a wa.me link, built with encodeURIComponent). No order is stored anywhere. Payment is a handoff, not a site feature: the site does <strong>not</strong> generate the UPI link — after the cafe confirms on WhatsApp, the cafe sends a UPI payment link for the exact amount.</li>' +
         '</ol>' +
-        '<p><strong>105</strong> menu items &middot; <strong>5.0</strong> from 23 Google reviews</p>' +
-        '<p><a href="https://prasanjeet51.github.io/the-ghritam-cafe-menu" target="_blank" rel="noopener">Open the live site ↗</a></p>'
-    },
-    quickfacts: {
-      title: "Quick Facts",
-      subtitle: "A little about me.",
-      strip: "O / QUICK FACTS",
-      count: "05 FACTS",
-      accent: "#E4A5CA",
-      body:
-        '<ul class="services-list">' +
-        '<li>From Muzaffarpur, Bihar.</li>' +
-        '<li>B.E. Computer Science, Chandigarh University (2025).</li>' +
-        '<li>Speaks Hindi and English.</li>' +
-        '<li>Learning AI engineering — reading code, building with AI, shipping real products.</li>' +
-        '<li>Builds in public — sharing what I learn as I build.</li>' +
-        '</ul>'
-    },
-    casestudy: {
-      title: "Case Study",
-      subtitle: "How Ghritam shipped.",
-      strip: "L / CASE STUDY",
-      count: "04 STAGES",
-      accent: "#B07A5A",
-      body:
-        '<p><strong>The problem.</strong> The cafe&rsquo;s orders and billing were manual — a billing app for orders, and expenses and cash in a red ledger book.</p>' +
-        '<p><strong>The build.</strong> A 105-item menu site with a cart. Customers place the order on WhatsApp, pay with a per-order UPI link for the exact bill, and the cafe arranges delivery.</p>' +
-        '<p><strong>Live.</strong> Ordering on WhatsApp, with a 5.0 rating from 23 Google reviews.</p>' +
-        '<p><strong>Next.</strong> Full WhatsApp automation, Rapido delivery booking, and a loyalty programme.</p>'
-    },
-    approach: {
-      title: "My Approach",
-      subtitle: "How I work, and why.",
-      strip: "I / MY APPROACH",
-      count: "04 PRINCIPLES",
-      accent: "#EC6426",
-      body:
-        '<ol class="process-list">' +
-        '<li>Understand the business first — the problem decides the tool, not the other way round.</li>' +
-        '<li>Build with AI and verify each step — I read the code I ship.</li>' +
-        '<li>Ship something real — a live site beats a perfect plan.</li>' +
-        '<li>Improve from real use — what actually happens decides what changes next.</li>' +
-        '</ol>'
+        '<p><strong>Next.</strong> Full WhatsApp automation, Rapido delivery booking, and a loyalty programme.</p>' +
+        '<div class="proj-actions">' +
+        '<a class="proj-cta" href="https://prasanjeet51.github.io/the-ghritam-cafe-menu" target="_blank" rel="noopener">Open live site ↗</a>' +
+        '<a class="proj-cta proj-cta--secondary" href="https://github.com/prasanjeet51/the-ghritam-cafe-menu" target="_blank" rel="noopener">View code ↗</a></div>'
     },
     contact: {
-      title: "Contact",
-      subtitle: "Good design starts with hello.",
+      subtitle: "The fastest way to reach me is email.",
       strip: "O / CONTACT",
-      count: "03 CHANNELS",
+      count: "01 CHANNEL",
       accent: "#F8A91F",
       body:
-        '<p>The fastest way to reach me is email — I read everything myself.</p>' +
-        '<p class="modal-links">' +
-        '<a href="mailto:prasanjeet1720@gmail.com">prasanjeet1720@gmail.com</a>' +
-        '<a href="https://github.com/prasanjeet51" target="_blank" rel="noopener">GitHub</a>' +
-        '<a href="https://www.linkedin.com/in/kumar51" target="_blank" rel="noopener">LinkedIn</a></p>'
+        '<p>I read everything myself — hiring? Email me and I&rsquo;ll reply within a day.</p>' +
+        '<p><button type="button" class="copy-email" data-copy-email="prasanjeet1720@gmail.com">Copy prasanjeet1720@gmail.com</button></p>'
     },
     index: {
-      title: "Portfolio Index",
-      subtitle: "Everything on this console, in one place.",
-      strip: "★ / PORTFOLIO INDEX",
-      count: "09 ENTRIES",
-      accent: "#E4A5CA",
+      subtitle: "Every key on this console.",
+      strip: "I / INDEX",
+      count: "11 KEYS",
+      accent: "#EC6426",
       body:
-        '<p>Pick a key to open its panel.</p>' +
-        '<ul class="index-list">' +
-        '<li><button type="button" data-open="work" data-accent="#EC6426">P — Selected Work</button></li>' +
-        '<li><button type="button" data-open="featured" data-accent="#72AC43">F — Featured Project</button></li>' +
-        '<li><button type="button" data-open="about" data-accent="#F8A91F">O — About</button></li>' +
-        '<li><button type="button" data-open="quickfacts" data-accent="#E4A5CA">O — Quick Facts</button></li>' +
-        '<li><button type="button" data-open="process" data-accent="#E8B77D">R — Process</button></li>' +
-        '<li><button type="button" data-open="casestudy" data-accent="#B07A5A">L — Case Study</button></li>' +
-        '<li><button type="button" data-open="services" data-accent="#4E9A51">T — Services</button></li>' +
-        '<li><button type="button" data-open="approach" data-accent="#EC6426">I — My Approach</button></li>' +
-        '<li><button type="button" data-open="contact" data-accent="#F8A91F">O — Contact</button></li>' +
+        '<p>Pick a key.</p>' +
+        '<ul class="index-grid">' +
+        '<li><button type="button" class="index-key" data-open="work" data-accent="#EC6426"><span class="index-glyph">P</span><span class="index-label">Selected Work</span></button></li>' +
+        '<li><button type="button" class="index-key" data-open="about" data-accent="#F8A91F"><span class="index-glyph">O</span><span class="index-label">About</span></button></li>' +
+        '<li><button type="button" class="index-key" data-open="process" data-accent="#E8B77D"><span class="index-glyph">R</span><span class="index-label">Process</span></button></li>' +
+        '<li><button type="button" class="index-key" data-open="stack" data-accent="#4E9A51"><span class="index-glyph">T</span><span class="index-label">Stack</span></button></li>' +
+        '<li><button type="button" class="index-key" data-open="casestudy" data-accent="#72AC43"><span class="index-glyph">F</span><span class="index-label">Case Study</span></button></li>' +
+        '<li><button type="button" class="index-key" data-action="github"><span class="index-glyph">O</span><span class="index-label">GitHub</span></button></li>' +
+        '<li><button type="button" class="index-key" data-action="live"><span class="index-glyph">L</span><span class="index-label">Live — Ghritam</span></button></li>' +
+        '<li><button type="button" class="index-key" data-open="index" data-accent="#EC6426"><span class="index-glyph">I</span><span class="index-label">Index</span></button></li>' +
+        '<li><button type="button" class="index-key" data-open="contact" data-accent="#F8A91F"><span class="index-glyph">O</span><span class="index-label">Contact</span></button></li>' +
+        '<li><button type="button" class="index-key" data-action="resume"><span class="index-glyph">&#9733;</span><span class="index-label">Resume</span></button></li>' +
+        '<li><button type="button" class="index-key" data-action="contact-scroll"><span class="index-glyph">&#9166;</span><span class="index-label">Let&rsquo;s Talk</span></button></li>' +
         '</ul>'
     }
   };
 
-  var modalTitle = document.getElementById("modal-title");
+
   var modalSubtitle = document.getElementById("modal-subtitle");
   var modalBody = document.getElementById("modal-body");
   var modalClose = document.getElementById("modal-close");
@@ -1019,21 +1078,63 @@ a { color: var(--orange); }
     dialog.style.setProperty("--accent", accent);
     stripLeft.textContent = section.strip;
     stripRight.textContent = section.count;
-    modalTitle.textContent = section.title;
     modalSubtitle.textContent = section.subtitle;
     modalBody.innerHTML = section.body;
     if (!dialog.open) dialog.showModal();
     modalClose.focus();
   }
 
-  // Index panel links open their section (delegated: the links are created
-  // with the panel content, so they cannot be bound at load time).
+  // Index panel buttons are created with the panel content, so they are
+  // handled by delegation. [data-open] opens a panel; [data-action]
+  // performs an action (and closes the panel first). The Contact panel's
+  // copy-email button is handled here too.
   modalBody.addEventListener("click", function (e) {
-    var btn = e.target.closest ? e.target.closest("[data-open]") : null;
+    var copyBtn = e.target.closest ? e.target.closest("[data-copy-email]") : null;
+    if (copyBtn) {
+      copyEmail(copyBtn);
+      return;
+    }
+    var btn = e.target.closest ? e.target.closest("[data-open], [data-action]") : null;
     if (!btn) return;
     e.preventDefault();
+    var action = btn.getAttribute("data-action");
+    if (action) {
+      closeSection();
+      if (action === "contact-scroll") goToContact();
+      else doAction(action);
+      return;
+    }
     openSection(btn.getAttribute("data-open"), btn);
   });
+
+  function copyEmail(btn) {
+    var email = btn.getAttribute("data-copy-email") || "prasanjeet1720@gmail.com";
+    var done = function () {
+      btn.classList.add("copied");
+      btn.textContent = "Copied — " + email;
+      setTimeout(function () {
+        btn.classList.remove("copied");
+        btn.textContent = "Copy " + email;
+      }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, function () { fallbackCopy(email, done); });
+    } else {
+      fallbackCopy(email, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (err) { /* clipboard unavailable */ }
+    document.body.removeChild(ta);
+    done();
+  }
 
   function closeSection() {
     if (dialog.open) dialog.close();
