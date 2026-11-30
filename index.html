@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kumar Prasanjeet — Portfolio Console</title>
+<meta name="description" content="Kumar Prasanjeet — a data annotator with a curious mind, building real products with AI. Selected work, about, process and services.">
+<style>
+/* ============ Base ============ */
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --page-bg: #111113;
+  --page-text: #EDEDEA;
+  --muted: #9A9A98;
+  --cream: #FDE3CF;
+  --orange: #EC6426;
+  --amber: #F8A91F;
+  --pink: #E4A5CA;
+  --green-forest: #2E573A;
+  --green-leaf: #72AC43;
+  --brown: #66271B;
+  --panel: #1A1A1D;
+  --line: #2A2A2E;
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--page-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--orange); }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
+.page { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+
+/* ============ Header ============ */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 20px 0 8px;
+}
+.wordmark {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--page-text);
+  text-decoration: none;
+  line-height: 1;
+}
+.wordmark .dot { color: var(--orange); }
+.main-nav {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.main-nav button {
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--page-text);
+  cursor: pointer;
+}
+.main-nav button:hover { color: var(--orange); }
+.contact-link {
+  display: inline-block;
+  color: var(--orange);
+  border: 1px solid var(--orange);
+  border-radius: 999px;
+  padding: 8px 18px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.contact-link:hover { background: var(--orange); color: #111113; }
+
+/* ============ Intro ============ */
+.intro { text-align: center; padding: 44px 0 30px; }
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.avail-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green-leaf);
+  box-shadow: 0 0 0 0 rgba(114, 172, 67, 0.55);
+  animation: avail-pulse 2.4s ease-out infinite;
+}
+@keyframes avail-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(114, 172, 67, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(114, 172, 67, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(114, 172, 67, 0); }
+}
+.intro h1 {
+  margin: 0 0 14px;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.display-name {
+  color: var(--pink);
+  border-radius: 6px;
+  padding: 0 4px;
+  margin: 0 -4px;
+  cursor: text;
+}
+.display-name:hover { background: rgba(228, 165, 202, 0.12); }
+.display-name:focus {
+  outline: 2px dashed var(--pink);
+  outline-offset: 4px;
+  background: rgba(228, 165, 202, 0.10);
+}
+.name-hint {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.tagline {
+  margin: 0 auto;
+  max-width: 580px;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--muted);
+}
+
+/* ============ Device ============ */
+.device-section { margin: 6px 0 0; }
+.device {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  aspect-ratio: 1536 / 1024;
+  container-type: inline-size;
+}
+.device-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+/* ---- Screen (terminal display in the lid) ---- */
+.screen {
+  position: absolute;
+  left: 21.8%;
+  top: 17.9%;
+  width: 56.9%;
+  height: 15.3%;
+  transform: rotate(-3deg) skewX(5deg);
+  transform-origin: center;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35cqw;
+  padding: 0 1.2%;
+  font-family: "Courier New", Courier, monospace;
+  color: var(--cream);
+  text-align: left;
+}
+.screen-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: max(0.85cqw, 7px);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: #8A8A86;
+  white-space: nowrap;
+}
+.screen-status { color: var(--amber); }
+.screen-title {
+  margin: 0;
+  font-size: 3.35cqw;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--cream);
+  text-shadow: 0 0 12px rgba(253, 227, 207, 0.22);
+  white-space: nowrap;
+}
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.08em;
+  vertical-align: -0.08em;
+  background: var(--amber);
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.screen-desc {
+  margin: 0;
+  font-size: max(1.05cqw, 8px);
+  line-height: 1.25;
+  color: #9A9A98;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Keycaps ---- */
+.key {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: var(--base);
+  border-radius: 0.9cqw;
+  cursor: pointer;
+  transform: rotate(-3.2deg) skewX(4.8deg);
+  transform-origin: center;
+  box-shadow: 0 0.6cqw 1.2cqw rgba(0, 0, 0, 0.55);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.key-lift {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-0.8cqw);
+}
+.key-lift.waving { animation: key-pop 1.1s ease-out both; }
+@keyframes key-pop {
+  0%   { transform: translateY(-0.8cqw); }
+  28%  { transform: translateY(-3.8cqw); }
+  52%  { transform: translateY(-0.2cqw); }
+  74%  { transform: translateY(-1.3cqw); }
+  100% { transform: translateY(-0.8cqw); }
+}
+.key-face {
+  position: absolute;
+  inset: 0;
+  background: var(--face);
+  color: var(--ink);
+  border-radius: 0.9cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35cqw;
+  box-shadow:
+    inset 0 0.25cqw 0 rgba(255, 255, 255, 0.28),
+    inset 0 -0.25cqw 0 rgba(0, 0, 0, 0.18),
+    0 0.25cqw 0.5cqw rgba(0, 0, 0, 0.35);
+  transition:
+    transform 400ms cubic-bezier(.22, 1.5, .4, 1),
+    box-shadow 400ms cubic-bezier(.22, 1.5, .4, 1);
+}
+.key:hover .key-face,
+.key:focus-visible .key-face {
+  transform: translateY(-1.9cqw);
+  box-shadow:
+    inset 0 0.25cqw 0 rgba(255, 255, 255, 0.28),
+    inset 0 -0.25cqw 0 rgba(0, 0, 0, 0.18),
+    0 0.9cqw 1.6cqw rgba(0, 0, 0, 0.5);
+}
+.key:active .key-face {
+  transform: translateY(0.8cqw);
+  transition-duration: 80ms;
+  box-shadow:
+    inset 0 0.25cqw 0 rgba(255, 255, 255, 0.28),
+    inset 0 -0.25cqw 0 rgba(0, 0, 0, 0.18),
+    0 0.1cqw 0.2cqw rgba(0, 0, 0, 0.3);
+}
+.key-glyph {
+  font-size: 4.2cqw;
+  font-weight: 800;
+  line-height: 1;
+}
+.key--small .key-glyph { font-size: 3.2cqw; }
+.key-sub {
+  max-width: 94%;
+  font-size: 0.95cqw;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-align: center;
+}
+.key--small .key-sub { font-size: 0.8cqw; }
+.key--contact .key-face {
+  flex-direction: row;
+  gap: 1cqw;
+}
+.key--contact .key-glyph { font-size: 3cqw; }
+.key-contact-label {
+  font-size: 2.2cqw;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ============ Credibility strip ============ */
+.credibility {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 30px 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.credibility strong { color: var(--page-text); font-weight: 700; }
+.cred-sep { color: #55554F; }
+
+/* ============ Contact ============ */
+.contact { text-align: center; padding: 72px 0 56px; }
+.contact h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.contact p.lede { margin: 0 auto 22px; max-width: 520px; color: var(--muted); font-size: 1.05rem; }
+.contact-email {
+  display: inline-block;
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+  font-weight: 700;
+  color: var(--orange);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  overflow-wrap: anywhere;
+}
+.contact-email:hover { border-bottom-color: var(--orange); }
+.contact-links {
+  margin: 26px 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.contact-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+.contact-links a:hover { color: var(--page-text); text-decoration: underline; }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 28px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ============ Modal ============ */
+.modal {
+  background: var(--panel);
+  color: var(--page-text);
+  border: 1px solid #333338;
+  border-radius: 16px;
+  max-width: 580px;
+  width: calc(100% - 32px);
+  padding: 0;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.modal::backdrop { background: rgba(0, 0, 0, 0.72); }
+.modal-inner { position: relative; padding: 30px 30px 26px; }
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #44444A;
+  background: none;
+  color: var(--page-text);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.modal-close:hover { border-color: var(--orange); color: var(--orange); }
+.modal-title { margin: 0 34px 6px 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.01em; }
+.modal-subtitle { margin: 0 0 18px; color: var(--muted); }
+.modal-body p { line-height: 1.65; color: #D8D8D3; margin: 0 0 12px; }
+.modal-body a { color: var(--amber); }
+.modal-body a:hover { color: var(--orange); }
+.work-item { border-top: 1px solid var(--line); padding: 16px 0 4px; }
+.work-item:first-child { border-top: 0; padding-top: 2px; }
+.work-item h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.work-item p { margin: 0 0 8px; }
+.modal-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; }
+.process-list, .services-list { margin: 0; padding-left: 22px; line-height: 1.7; color: #D8D8D3; }
+.process-list li, .services-list li { margin-bottom: 8px; }
+
+/* ============ Responsive ============ */
+@media (max-width: 700px) {
+  .key-sub { display: none; }
+}
+@media (max-width: 640px) {
+  .page { padding: 0 16px; }
+  .main-nav { flex: 1 1 100%; order: 3; justify-content: center; gap: 20px; }
+  .intro { padding: 32px 0 22px; }
+  .contact { padding: 52px 0 44px; }
+}
+
+/* ============ Reduced motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .caret { animation: none; }
+  .avail-dot { animation: none; }
+  .key-lift.waving { animation: none; }
+  .key-face { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+  <header class="site-header">
+    <a class="wordmark" href="#top">kumar<span class="dot">.</span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <button type="button" data-section="work">Work</button>
+      <button type="button" data-section="about">About</button>
+      <button type="button" data-section="process">Process</button>
+      <button type="button" data-section="services">Services</button>
+    </nav>
+    <a class="contact-link" href="#contact">Let&rsquo;s Talk</a>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="intro-heading">
+      <p class="availability"><span class="avail-dot" aria-hidden="true"></span>Available for work</p>
+      <h1 id="intro-heading">Hi, I&rsquo;m <span id="display-name" class="display-name" contenteditable="true" spellcheck="false" title="Click to edit your display name">Kumar</span></h1>
+      <p class="name-hint">Click your name to edit it &mdash; saved only in this browser.</p>
+      <p class="tagline">A data annotator with a curious mind, building real products with AI.</p>
+    </section>
+
+    <section class="device-section" aria-label="Portfolio console">
+      <div class="device" id="device">
+        <img class="device-img" src="assets/device-001-000.png" alt="A graphite mechanical console case with a long black screen in the lid, an orange hinge, and eleven switch wells.">
+
+        <div class="screen" aria-live="off">
+          <div class="screen-meta">
+            <span>KUMAR / CREATIVE INDEX</span>
+            <span class="screen-status" id="screen-status">READY</span>
+          </div>
+          <h2 class="screen-title" id="screen-title" aria-label="Kumar's portfolio"><span id="title-text"></span><span class="caret" aria-hidden="true"></span></h2>
+          <p class="screen-desc" id="screen-desc">A curious mind. A world of possibilities.</p>
+        </div>
+
+        <!-- Top row: P O R T F -->
+        <button type="button" class="key key--top" data-destination="work" data-title="Selected Work" data-desc="Live products I've designed and shipped." style="--face:#EC6426;--base:#AD4017;--ink:#66271B;left:19.60%;top:51.27%;width:10.16%;height:12.70%;" aria-label="P — Selected Work">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">P</span><span class="key-sub">SELECTED WORK</span></span></span>
+        </button>
+        <button type="button" class="key key--top" data-destination="about" data-title="About" data-desc="A data annotator with a curious mind." style="--face:#F8A91F;--base:#BC7512;--ink:#66271B;left:32.68%;top:50.29%;width:10.16%;height:12.70%;" aria-label="O — About me">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">O</span><span class="key-sub">ABOUT ME</span></span></span>
+        </button>
+        <button type="button" class="key key--top" data-destination="process" data-title="Process" data-desc="Understand, build, ship, improve." style="--face:#FDE3CF;--base:#CAA58A;--ink:#66271B;left:45.83%;top:49.32%;width:10.16%;height:12.70%;" aria-label="R — My process">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">R</span><span class="key-sub">MY PROCESS</span></span></span>
+        </button>
+        <button type="button" class="key key--top" data-destination="services" data-title="Services" data-desc="Data, websites, and automation." style="--face:#2E573A;--base:#193A23;--ink:#FDE3CF;left:58.85%;top:48.24%;width:10.16%;height:12.70%;" aria-label="T — What I do">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">T</span><span class="key-sub">WHAT I DO</span></span></span>
+        </button>
+        <button type="button" class="key key--top" data-destination="work" data-title="Selected Work" data-desc="Live products I've designed and shipped." style="--face:#72AC43;--base:#487A26;--ink:#66271B;left:72.01%;top:47.17%;width:10.16%;height:12.70%;" aria-label="F — Explore selected work">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">F</span><span class="key-sub">EXPLORE</span></span></span>
+        </button>
+
+        <!-- Lower row: O L I O ★ -->
+        <button type="button" class="key key--small" data-destination="about" data-title="About" data-desc="A little about me." style="--face:#E4A5CA;--base:#B76F9B;--ink:#66271B;left:19.92%;top:71.19%;width:6.38%;height:10.55%;" aria-label="O — A little about me">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">O</span><span class="key-sub">A LITTLE ABOUT ME</span></span></span>
+        </button>
+        <button type="button" class="key key--small" data-destination="process" data-title="The Process" data-desc="Understand, build, ship, improve." style="--face:#66271B;--base:#40150E;--ink:#FDE3CF;left:27.99%;top:70.51%;width:6.38%;height:10.55%;" aria-label="L — The process">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">L</span><span class="key-sub">THE PROCESS</span></span></span>
+        </button>
+        <button type="button" class="key key--small" data-destination="services" data-title="My Approach" data-desc="Data, websites, and automation." style="--face:#EC6426;--base:#AD4017;--ink:#66271B;left:36.00%;top:69.92%;width:6.38%;height:10.55%;" aria-label="I — My approach">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">I</span><span class="key-sub">MY APPROACH</span></span></span>
+        </button>
+        <button type="button" class="key key--small" data-destination="contact" data-title="Say Hello" data-desc="Good design starts with hello." style="--face:#F8A91F;--base:#BC7512;--ink:#66271B;left:44.21%;top:69.24%;width:6.38%;height:10.55%;" aria-label="O — Say hello">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">O</span><span class="key-sub">SAY HELLO</span></span></span>
+        </button>
+        <button type="button" class="key key--small" data-destination="work" data-title="Explore my portfolio" data-desc="Live products I've designed and shipped." style="--face:#E4A5CA;--base:#B76F9B;--ink:#66271B;left:52.28%;top:68.55%;width:6.38%;height:10.55%;" aria-label="Portfolio — Selected Work">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">&#9733;</span><span class="key-sub">PORTFOLIO</span></span></span>
+        </button>
+
+        <!-- Long contact bar -->
+        <button type="button" class="key key--contact" data-destination="contact" data-title="Let's Talk" data-desc="Good design starts with hello." style="--face:#252525;--base:#101010;--ink:#FFFFFF;left:61.72%;top:67.29%;width:24.35%;height:10.94%;" aria-label="Let's Talk — Contact">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">&#9166;</span><span class="key-contact-label">LET&rsquo;S TALK</span></span></span>
+        </button>
+      </div>
+    </section>
+
+    <p class="credibility"><span><strong>2</strong> businesses online</span><span class="cred-sep" aria-hidden="true">&middot;</span><span><strong>3</strong> websites shipped</span></p>
+
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Good design starts with hello.</h2>
+      <p class="lede">Have a project in mind, a half-formed idea, or just want to say hi?</p>
+      <a class="contact-email" href="mailto:prasanjeet1720@gmail.com">prasanjeet1720@gmail.com</a>
+      <p class="contact-links">
+        <a href="https://github.com/prasanjeet51" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/kumar51" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">&copy; 2026 Kumar Prasanjeet &middot; Muzaffarpur, Bihar</footer>
+</div>
+
+<dialog class="modal" id="section-dialog" aria-labelledby="modal-title">
+  <div class="modal-inner">
+    <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    <h2 class="modal-title" id="modal-title"></h2>
+    <p class="modal-subtitle" id="modal-subtitle"></p>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================= Display name (local only) ================= */
+  var NAME_KEY = "portfolio-console-display-name";
+  var nameEl = document.getElementById("display-name");
+
+  function getDisplayName() {
+    try {
+      var saved = (window.localStorage.getItem(NAME_KEY) || "").trim();
+      return saved || "Kumar";
+    } catch (e) {
+      return "Kumar";
+    }
+  }
+  function saveDisplayName(name) {
+    try { window.localStorage.setItem(NAME_KEY, name); } catch (e) { /* private mode: keep it in memory only */ }
+  }
+
+  /* ================= Screen typing ================= */
+  var WELCOME_DESC = "A curious mind. A world of possibilities.";
+  var titleEl = document.getElementById("screen-title");
+  var titleText = document.getElementById("title-text");
+  var descEl = document.getElementById("screen-desc");
+  var statusEl = document.getElementById("screen-status");
+  var dialog = document.getElementById("section-dialog");
+
+  var welcomeTitle = getDisplayName() + "'s portfolio";
+  var currentTitle = "";
+  var typeTimer = null;
+  var restoreTimer = null;
+  var hoveredKey = null;
+
+  function setStatus(s) { statusEl.textContent = s; }
+
+  function typeTitle(title, desc) {
+    // Ignore a redundant request for the text already fully shown.
+    if (title === currentTitle && !typeTimer) return;
+    if (typeTimer) { clearTimeout(typeTimer); typeTimer = null; }
+    if (restoreTimer) { clearTimeout(restoreTimer); restoreTimer = null; }
+
+    currentTitle = title;
+    descEl.textContent = desc; // supporting sentence appears immediately
+    titleEl.setAttribute("aria-label", title); // complete accessible label, never per-character
+
+    if (reducedMotion) {
+      titleText.textContent = title;
+      setStatus("READY");
+      return;
+    }
+
+    setStatus("TYPING");
+    titleText.textContent = "";
+    var i = 0;
+    var step = function () {
+      if (i < title.length) {
+        titleText.textContent = title.slice(0, i + 1);
+        i += 1;
+        typeTimer = setTimeout(step, 110);
+      } else {
+        typeTimer = null;
+        setStatus("READY");
+      }
+    };
+    step(); // first character at once, then one every ~110ms
+  }
+
+  function scheduleRestore() {
+    if (restoreTimer) clearTimeout(restoreTimer);
+    restoreTimer = setTimeout(function () {
+      restoreTimer = null;
+      if (dialog.open) return;
+      if (hoveredKey) return;
+      var active = document.activeElement;
+      if (active && active.classList && active.classList.contains("key")) return;
+      typeTitle(welcomeTitle, WELCOME_DESC);
+    }, 350);
+  }
+
+  /* ================= Key interactions ================= */
+  var keys = Array.prototype.slice.call(document.querySelectorAll(".key"));
+
+  function keyTitle(key) { return key.getAttribute("data-title") || ""; }
+  function keyDesc(key) { return key.getAttribute("data-desc") || ""; }
+
+  keys.forEach(function (key) {
+    key.addEventListener("mouseenter", function () {
+      hoveredKey = key;
+      typeTitle(keyTitle(key), keyDesc(key));
+    });
+    key.addEventListener("mouseleave", function () {
+      if (hoveredKey === key) hoveredKey = null;
+      scheduleRestore();
+    });
+    key.addEventListener("focus", function () {
+      typeTitle(keyTitle(key), keyDesc(key));
+    });
+    key.addEventListener("blur", function () {
+      scheduleRestore();
+    });
+    key.addEventListener("click", function () {
+      var dest = key.getAttribute("data-destination");
+      if (dest === "contact") {
+        goToContact();
+      } else {
+        openSection(dest, key);
+      }
+    });
+  });
+
+  function goToContact() {
+    var contact = document.getElementById("contact");
+    if (!contact) return;
+    contact.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    var emailLink = contact.querySelector(".contact-email");
+    if (emailLink) {
+      // Focus after the scroll so keyboard users land on the address.
+      setTimeout(function () { emailLink.focus({ preventScroll: true }); }, reducedMotion ? 0 : 450);
+    }
+  }
+
+  /* ================= Idle wave (mechanical pop) ================= */
+  function shouldWave() {
+    if (reducedMotion) return false;
+    if (document.hidden) return false;
+    if (dialog.open) return false;
+    if (hoveredKey) return false;
+    var active = document.activeElement;
+    if (active && active.classList && active.classList.contains("key")) return false;
+    return true;
+  }
+
+  function runWave() {
+    if (!shouldWave()) return;
+    keys.forEach(function (key, i) {
+      var lift = key.querySelector(".key-lift");
+      if (!lift) return;
+      setTimeout(function () {
+        lift.classList.add("waving");
+        var done = function () {
+          lift.classList.remove("waving");
+          lift.removeEventListener("animationend", done);
+        };
+        lift.addEventListener("animationend", done);
+        // Safety net in case animationend never fires.
+        setTimeout(function () { lift.classList.remove("waving"); }, 1400);
+      }, i * 85);
+    });
+  }
+  setTimeout(runWave, 1500); // first wave shortly after load
+  setInterval(runWave, 7000); // repeat every 7 seconds
+
+  /* ================= Sections / modal ================= */
+  var SECTIONS = {
+    work: {
+      title: "Selected Work",
+      subtitle: "Live products I've designed and shipped.",
+      body:
+        '<article class="work-item"><h3>The Ghritam Cafe</h3>' +
+        '<p>WhatsApp ordering for a family cafe in Muzaffarpur. 105-item menu, cart, per-order UPI payment link with the exact bill amount, delivery flow.</p>' +
+        '<p><a href="https://prasanjeet51.github.io/the-ghritam-cafe-menu/" target="_blank" rel="noopener">Live: prasanjeet51.github.io/the-ghritam-cafe-menu</a></p></article>' +
+        '<article class="work-item"><h3>Mithila Tour and Travels</h3>' +
+        '<p>Cab booking for Bihar. 8 city routes, booking via WhatsApp, no advance payment.</p>' +
+        '<p><a href="https://mttbihar.com" target="_blank" rel="noopener">Live: mttbihar.com</a></p></article>' +
+        '<article class="work-item"><h3>Portfolio</h3>' +
+        '<p>This console site. Live on Vercel.</p>' +
+        '<p><a href="https://portfolio-six-rust-xxevi400ba.vercel.app" target="_blank" rel="noopener">Live: portfolio-six-rust-xxevi400ba.vercel.app</a></p></article>'
+    },
+    about: {
+      title: "About",
+      subtitle: "A data annotator with a curious mind.",
+      body:
+        '<p>I&rsquo;m Kumar Prasanjeet, a B.E. Computer Science graduate (2025) from Chandigarh University. I work as a Data Annotator in AI/ML data operations at Han Digital, and I build real products with AI &mdash; a cafe ordering system and a cab-booking site, both live and in use. I&rsquo;m from Muzaffarpur, Bihar, and I&rsquo;m working toward becoming a proper engineer who can work from anywhere.</p>' +
+        '<p class="modal-links">' +
+        '<a href="https://github.com/prasanjeet51" target="_blank" rel="noopener">GitHub</a>' +
+        '<a href="https://www.linkedin.com/in/kumar51" target="_blank" rel="noopener">LinkedIn</a>' +
+        '<a href="mailto:prasanjeet1720@gmail.com">prasanjeet1720@gmail.com</a></p>'
+    },
+    process: {
+      title: "Process",
+      subtitle: "How I build.",
+      body:
+        '<ol class="process-list">' +
+        '<li>Understand the business first.</li>' +
+        '<li>Build with AI, checking each step.</li>' +
+        '<li>Ship it live.</li>' +
+        '<li>Then improve it from real use.</li>' +
+        '</ol>'
+    },
+    services: {
+      title: "Services",
+      subtitle: "What I do.",
+      body:
+        '<ul class="services-list">' +
+        '<li>AI data annotation and quality checks (labelling, verification, content review).</li>' +
+        '<li>Building websites that take orders and bookings.</li>' +
+        '<li>Automating the repetitive parts &mdash; WhatsApp ordering, payments, delivery.</li>' +
+        '</ul>'
+    }
+  };
+
+  var modalTitle = document.getElementById("modal-title");
+  var modalSubtitle = document.getElementById("modal-subtitle");
+  var modalBody = document.getElementById("modal-body");
+  var modalClose = document.getElementById("modal-close");
+  var lastTrigger = null;
+
+  function openSection(name, trigger) {
+    var section = SECTIONS[name];
+    if (!section) return;
+    lastTrigger = trigger || document.activeElement;
+    modalTitle.textContent = section.title;
+    modalSubtitle.textContent = section.subtitle;
+    modalBody.innerHTML = section.body;
+    if (!dialog.open) dialog.showModal();
+    modalClose.focus();
+  }
+
+  function closeSection() {
+    if (dialog.open) dialog.close();
+  }
+
+  modalClose.addEventListener("click", closeSection);
+  dialog.addEventListener("click", function (e) {
+    if (e.target === dialog) closeSection(); // click on the backdrop closes
+  });
+  dialog.addEventListener("close", function () {
+    if (lastTrigger && lastTrigger.focus) lastTrigger.focus(); // focus restoration
+    scheduleRestore();
+  });
+
+  // Top nav mirrors the same destinations.
+  Array.prototype.forEach.call(document.querySelectorAll(".main-nav button"), function (btn) {
+    btn.addEventListener("click", function () {
+      openSection(btn.getAttribute("data-section"), btn);
+    });
+  });
+
+  /* ================= Editable display name ================= */
+  nameEl.textContent = getDisplayName();
+
+  nameEl.addEventListener("focus", function () {
+    var range = document.createRange();
+    range.selectNodeContents(nameEl);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  });
+  nameEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); nameEl.blur(); }
+    if (e.key === "Escape") { nameEl.textContent = getDisplayName(); nameEl.blur(); }
+  });
+  nameEl.addEventListener("paste", function (e) {
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData("text/plain");
+    document.execCommand("insertText", false, text.replace(/\s+/g, " "));
+  });
+  nameEl.addEventListener("blur", function () {
+    var oldWelcome = welcomeTitle;
+    var next = nameEl.textContent.trim().replace(/\s+/g, " ") || "Kumar";
+    nameEl.textContent = next;
+    saveDisplayName(next);
+    welcomeTitle = next + "'s portfolio";
+    if (currentTitle === oldWelcome) typeTitle(welcomeTitle, WELCOME_DESC);
+  });
+
+  /* ================= Boot: type the welcome title ================= */
+  descEl.textContent = WELCOME_DESC; // supporting sentence appears immediately
+  titleEl.setAttribute("aria-label", welcomeTitle);
+  setStatus("TYPING");
+  setTimeout(function () {
+    if (reducedMotion) {
+      titleText.textContent = welcomeTitle;
+      setStatus("READY");
+    } else {
+      typeTitle(welcomeTitle, WELCOME_DESC);
+    }
+  }, 350);
+})();
+</script>
+</body>
+</html>
