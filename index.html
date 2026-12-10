@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kumar Prasanjeet — Portfolio Console</title>
-<meta name="description" content="Kumar Prasanjeet — I build ordering and booking systems that small businesses run on. Two are live. Selected work, about, process, stack and case study.">
+<meta name="description" content="Kumar Prasanjeet — LLM data annotation and dataset quality. Python and SQL workflows for annotator agreement, dataset preparation and leakage checks.">
 <style>
 /* ============ Base ============ */
 *, *::before, *::after { box-sizing: border-box; }
@@ -137,6 +137,18 @@ a { color: var(--orange); }
   font-size: clamp(1rem, 2vw, 1.25rem);
   color: var(--muted);
 }
+
+/* ============ Intro actions ============ */
+.intro-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:26px; }
+.intro-action { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:12px 20px; border-radius:999px; border:1px solid var(--orange); font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
+.intro-action--primary { background:var(--orange); color:#111113; }
+.intro-action--secondary { background:transparent; color:var(--page-text); }
+.intro-action:hover { transform:translateY(-1px); }
+.specialty { margin:0 0 12px; color:var(--amber); font-size:clamp(1rem,2vw,1.25rem); font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.proj-shot--metrics { display:flex; flex-direction:column; justify-content:center; gap:8px; padding:18px; background:linear-gradient(145deg,#14532d,#365314); color:#fff; text-decoration:none; }
+.proj-shot--metrics strong { font-size:2rem; line-height:1; }
+.proj-shot--metrics span { color:#dbeafe; font-size:.9rem; }
+.key::after { content:""; position:absolute; inset:-10px; }
 
 /* ============ Device ============ */
 .device-section { margin: 6px 0 0; }
@@ -612,10 +624,15 @@ a { color: var(--orange); }
 
   <main>
     <section class="intro" aria-labelledby="intro-heading">
-      <p class="availability"><span class="avail-dot" aria-hidden="true"></span>Open to junior engineering roles, remote or relocation</p>
-      <h1 id="intro-heading">Hi, I&rsquo;m <span id="display-name" class="display-name" contenteditable="true" spellcheck="false" title="Click to edit your display name">Kumar</span></h1>
-      <p class="name-hint">Click your name to edit it &mdash; saved only in this browser.</p>
-      <p class="tagline">I build ordering and booking systems that small businesses run on. Two are live.</p>
+      <p class="availability"><span class="avail-dot" aria-hidden="true"></span>Open to LLM data and junior engineering roles</p>
+      <h1 id="intro-heading">Kumar Prasanjeet</h1>
+      <p class="specialty">LLM data annotation and dataset quality</p>
+      <p class="tagline">I review text and image samples for AI safety and build Python and SQL workflows for dataset quality. My dashboard shows how I analyze annotator agreement and validate dataset splits using synthetic data.</p>
+      <div class="intro-actions">
+        <button type="button" class="intro-action intro-action--primary" data-open-section="work">View selected work</button>
+        <a class="intro-action intro-action--secondary" href="assets/kumar-prasanjeet-resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+        <button type="button" class="intro-action intro-action--secondary" data-open-section="dashboard-case-study">Dashboard case study</button>
+      </div>
     </section>
 
     <section class="device-section" aria-label="Portfolio console">
@@ -672,7 +689,7 @@ a { color: var(--orange); }
       </div>
     </section>
 
-    <p class="credibility"><span><strong>2</strong> businesses online</span></p>
+    <p class="credibility"><span><strong>600</strong> synthetic samples analyzed</span><span class="cred-sep">·</span><span><strong>2</strong> businesses online</span></p>
 
     <section class="contact" id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Let&rsquo;s talk.</h2>
@@ -931,15 +948,24 @@ a { color: var(--orange); }
   /* ================= Sections / modal ================= */
   var SECTIONS = {
     work: {
-      subtitle: "Live products I've built and shipped.",
+      subtitle: "LLM dataset quality first, then live business systems.",
       strip: "P / SELECTED WORK",
-      count: "02 ENTRIES",
+      count: "03 ENTRIES",
       accent: "#EC6426",
       body:
         '<article class="proj">' +
+        '<a class="proj-shot proj-shot--metrics" href="https://prasanjeet51.github.io/ai-safety-annotation-quality-dashboard/" target="_blank" rel="noopener"><strong>56.3%</strong><span>full agreement</span><strong>94.5%</strong><span>majority agreement</span></a>' +
+        '<div class="proj-body"><span class="proj-idx">01</span><h3>AI Safety Annotation Quality Dashboard</h3>' +
+        '<p>600 synthetic samples with three annotator labels. Python and SQL pipeline for agreement analysis, versioned train/validation/evaluation splits and leakage checks.</p>' +
+        '<ul class="chips"><li>Python</li><li>SQL</li><li>Dataset quality</li><li>Synthetic data</li></ul>' +
+        '<div class="proj-actions">' +
+        '<a class="proj-cta" href="https://prasanjeet51.github.io/ai-safety-annotation-quality-dashboard/" target="_blank" rel="noopener">Live demo ↗</a>' +
+        '<button type="button" class="proj-cta proj-cta--secondary" data-open="dashboard-case-study">View case study</button>' +
+        '<a class="proj-cta proj-cta--secondary" href="https://github.com/prasanjeet51/ai-safety-annotation-quality-dashboard" target="_blank" rel="noopener">View code ↗</a></div></div></article>' +
+        '<article class="proj">' +
         '<a class="proj-shot" href="https://prasanjeet51.github.io/the-ghritam-cafe-menu" target="_blank" rel="noopener">' +
         '<img src="assets/ghritam.webp" alt="Ghritam Cafe ordering menu on a phone" loading="lazy"></a>' +
-        '<div class="proj-body"><span class="proj-idx">01</span><h3>The Ghritam Cafe</h3>' +
+        '<div class="proj-body"><span class="proj-idx">02</span><h3>The Ghritam Cafe</h3>' +
         '<p>WhatsApp ordering for a family cafe in Muzaffarpur.</p>' +
         '<ul class="chips"><li>HTML</li><li>CSS</li><li>Vanilla JS</li><li>GitHub Pages</li></ul>' +
         '<div class="proj-actions">' +
@@ -948,7 +974,7 @@ a { color: var(--orange); }
         '<article class="proj">' +
         '<a class="proj-shot" href="https://mttbihar.com" target="_blank" rel="noopener">' +
         '<img src="assets/mtt.webp" alt="Mithila Tour and Travels cab booking form" loading="lazy"></a>' +
-        '<div class="proj-body"><span class="proj-idx">02</span><h3>Mithila Tour and Travels</h3>' +
+        '<div class="proj-body"><span class="proj-idx">03</span><h3>Mithila Tour and Travels</h3>' +
         '<p>Cab booking for Bihar — book on WhatsApp, no advance payment.</p>' +
         '<ul class="chips"><li>HTML</li><li>CSS</li><li>Vanilla JS</li><li>Nominatim API</li><li>Netlify</li></ul>' +
         '<div class="proj-actions">' +
@@ -1000,6 +1026,20 @@ a { color: var(--orange); }
         '<li>AI engineering — building with OpenRouter models and reading the shipped code.</li>' +
         '</ul></div>' +
         '<p class="stack-note">[DRAFT — Liam, confirm the &ldquo;Learning&rdquo; list is right before a hirer reads it.]</p>'
+    },
+    "dashboard-case-study": {
+      subtitle: "AI Safety Annotation Quality Dashboard — synthetic data, reproducible checks.",
+      strip: "CASE STUDY / DASHBOARD",
+      count: "01 PROJECT",
+      accent: "#72AC43",
+      body:
+        '<p><strong>The problem.</strong> Annotation teams need to know where reviewers should look first, not only whether annotators disagree.</p>' +
+        '<p><strong>Agreement.</strong> Full agreement means all three annotators chose the same category: 338 of 600 synthetic samples, or 56.3%. Majority agreement means at least two chose the same category, while severity may differ: 567 of 600, or 94.5%.</p>' +
+        '<p><strong>Dataset check.</strong> The Python pipeline normalizes records, checks for private-information patterns and exact duplicates, segments disagreement cases, creates deterministic versioned splits (400 train, 101 validation, 99 evaluation), and verifies zero sample overlap between splits.</p>' +
+        '<p><strong>Limit.</strong> All 600 samples are synthetic. The results demonstrate the workflow; they do not describe a real annotation workplace or client dataset.</p>' +
+        '<div class="proj-actions">' +
+        '<a class="proj-cta" href="https://prasanjeet51.github.io/ai-safety-annotation-quality-dashboard/" target="_blank" rel="noopener">Live demo ↗</a>' +
+        '<a class="proj-cta proj-cta--secondary" href="https://github.com/prasanjeet51/ai-safety-annotation-quality-dashboard" target="_blank" rel="noopener">View code ↗</a></div>'
     },
     casestudy: {
       subtitle: "The Ghritam Cafe — a direct ordering channel, no backend.",
@@ -1081,6 +1121,7 @@ a { color: var(--orange); }
     modalSubtitle.textContent = section.subtitle;
     modalBody.innerHTML = section.body;
     if (!dialog.open) dialog.showModal();
+    if (window.history && window.history.replaceState) window.history.replaceState(null, "", "#" + name);
     modalClose.focus();
   }
 
@@ -1157,25 +1198,25 @@ a { color: var(--orange); }
   });
 
   /* ================= Editable display name ================= */
-  nameEl.textContent = getDisplayName();
+  if (nameEl) nameEl.textContent = getDisplayName();
 
-  nameEl.addEventListener("focus", function () {
+  if (nameEl) nameEl.addEventListener("focus", function () {
     var range = document.createRange();
     range.selectNodeContents(nameEl);
     var sel = window.getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
   });
-  nameEl.addEventListener("keydown", function (e) {
+  if (nameEl) nameEl.addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); nameEl.blur(); }
     if (e.key === "Escape") { nameEl.textContent = getDisplayName(); nameEl.blur(); }
   });
-  nameEl.addEventListener("paste", function (e) {
+  if (nameEl) nameEl.addEventListener("paste", function (e) {
     e.preventDefault();
     var text = (e.clipboardData || window.clipboardData).getData("text/plain");
     document.execCommand("insertText", false, text.replace(/\s+/g, " "));
   });
-  nameEl.addEventListener("blur", function () {
+  if (nameEl) nameEl.addEventListener("blur", function () {
     var oldWelcome = welcomeTitle;
     var next = nameEl.textContent.trim().replace(/\s+/g, " ") || "Kumar";
     nameEl.textContent = next;
@@ -1183,6 +1224,15 @@ a { color: var(--orange); }
     welcomeTitle = next + "'s portfolio";
     if (currentTitle === oldWelcome) typeTitle(welcomeTitle, WELCOME_DESC);
   });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open-section]"), function (btn) {
+    btn.addEventListener("click", function () { openSection(btn.getAttribute("data-open-section"), btn); });
+  });
+  function openFromHash() {
+    var name = (window.location.hash || "").slice(1);
+    if (SECTIONS[name]) openSection(name, null);
+  }
+  window.addEventListener("hashchange", openFromHash);
 
   /* ================= Boot: type the welcome title ================= */
   descEl.textContent = WELCOME_DESC; // supporting sentence appears immediately
@@ -1196,6 +1246,7 @@ a { color: var(--orange); }
       typeTitle(welcomeTitle, WELCOME_DESC);
     }
   }, 350);
+  openFromHash();
 })();
 </script>
 </body>
