@@ -394,6 +394,7 @@ a { color: var(--orange); }
   max-width: 580px;
   width: calc(100% - 32px);
   max-height: calc(100dvh - 32px);
+  margin: auto;
   padding: 0;
   overflow-x: hidden;
   overflow-y: auto;
@@ -1198,6 +1199,9 @@ body:has(.modal[open]) { overflow: hidden; }
     if (e.target === dialog) closeSection(); // click on the backdrop closes
   });
   dialog.addEventListener("close", function () {
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
     if (lastTrigger && lastTrigger.focus) lastTrigger.focus(); // focus restoration
     scheduleRestore();
   });
