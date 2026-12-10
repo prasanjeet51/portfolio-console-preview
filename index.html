@@ -668,8 +668,8 @@ body:has(.modal[open]) { overflow: hidden; }
         <button type="button" class="key key--top" data-destination="stack" data-title="Stack" data-desc="What the two live sites are built with." data-accent="#4E9A51" style="--face:#2E573A;--base:#193A23;--ink:#FDE3CF;left:58.85%;top:48.24%;width:10.16%;height:12.70%;" aria-label="T — Stack">
           <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">T</span><span class="key-sub">STACK</span></span></span>
         </button>
-        <button type="button" class="key key--top" data-destination="casestudy" data-title="Case Study" data-desc="How the Ghritam site shipped." data-accent="#72AC43" style="--face:#72AC43;--base:#487A26;--ink:#66271B;left:72.01%;top:47.17%;width:10.16%;height:12.70%;" aria-label="F — Case study">
-          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">F</span><span class="key-sub">CASE STUDY</span></span></span>
+        <button type="button" class="key key--top" data-destination="casestudy" data-title="Case Studies" data-desc="Problem, decisions and outcome for all three projects." data-accent="#72AC43" style="--face:#72AC43;--base:#487A26;--ink:#66271B;left:72.01%;top:47.17%;width:10.16%;height:12.70%;" aria-label="F — Case studies">
+          <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">F</span><span class="key-sub">CASE STUDIES</span></span></span>
         </button>
 
         <!-- Lower row: O L I O ★ -->
@@ -987,6 +987,7 @@ body:has(.modal[open]) { overflow: hidden; }
         '<ul class="chips"><li>HTML</li><li>CSS</li><li>Vanilla JS</li><li>Nominatim API</li><li>Netlify</li></ul>' +
         '<div class="proj-actions">' +
         '<a class="proj-cta" href="https://mttbihar.com" target="_blank" rel="noopener">Open live site ↗</a>' +
+        '<button type="button" class="proj-cta proj-cta--secondary" data-open="mtt-case-study">View case study</button>' +
         '<a class="proj-cta proj-cta--secondary" href="https://github.com/prasanjeet51/mithila-tour-travels" target="_blank" rel="noopener">View code ↗</a></div></div></article>'
     },
     about: {
@@ -1054,9 +1055,9 @@ body:has(.modal[open]) { overflow: hidden; }
         '<a class="proj-cta" href="https://prasanjeet51.github.io/ai-safety-annotation-quality-dashboard/" target="_blank" rel="noopener">Live demo ↗</a>' +
         '<a class="proj-cta proj-cta--secondary" href="https://github.com/prasanjeet51/ai-safety-annotation-quality-dashboard" target="_blank" rel="noopener">View code ↗</a></div>'
     },
-    casestudy: {
+    "ghritam-case-study": {
       subtitle: "The Ghritam Cafe — a direct ordering channel, no backend.",
-      strip: "F / CASE STUDY",
+      strip: "CASE STUDY / GHRITAM",
       count: "01 PROJECT",
       accent: "#72AC43",
       body:
@@ -1073,6 +1074,51 @@ body:has(.modal[open]) { overflow: hidden; }
         '<div class="proj-actions">' +
         '<a class="proj-cta" href="https://prasanjeet51.github.io/the-ghritam-cafe-menu" target="_blank" rel="noopener">Open live site ↗</a>' +
         '<a class="proj-cta proj-cta--secondary" href="https://github.com/prasanjeet51/the-ghritam-cafe-menu" target="_blank" rel="noopener">View code ↗</a></div>'
+    },
+    casestudy: {
+      subtitle: "Problem, decisions and outcome for all three projects.",
+      strip: "F / CASE STUDIES",
+      count: "03 PROJECTS",
+      accent: "#72AC43",
+      body:
+        '<article class="proj">' +
+        '<a class="proj-shot" href="https://prasanjeet51.github.io/ai-safety-annotation-quality-dashboard/" target="_blank" rel="noopener"><img src="assets/ai-safety-dashboard.webp" alt="AI safety annotation dashboard artwork" loading="lazy"></a>' +
+        '<div class="proj-body"><span class="proj-idx">01</span><h3>AI Safety Annotation Quality Dashboard</h3>' +
+        '<p>How annotator agreement, reviewer triage and dataset-split checks were measured on 600 synthetic samples.</p>' +
+        '<div class="proj-actions"><button type="button" class="proj-cta" data-open="dashboard-case-study">View case study</button>' +
+        '<a class="proj-cta proj-cta--secondary" href="https://prasanjeet51.github.io/ai-safety-annotation-quality-dashboard/" target="_blank" rel="noopener">Live demo ↗</a></div></div></article>' +
+        '<article class="proj">' +
+        '<a class="proj-shot" href="https://prasanjeet51.github.io/the-ghritam-cafe-menu" target="_blank" rel="noopener"><img src="assets/ghritam.webp" alt="Ghritam Cafe ordering menu on a phone" loading="lazy"></a>' +
+        '<div class="proj-body"><span class="proj-idx">02</span><h3>The Ghritam Cafe</h3>' +
+        '<p>Why a 105-item menu and WhatsApp handoff were chosen instead of building an ordering backend.</p>' +
+        '<div class="proj-actions"><button type="button" class="proj-cta" data-open="ghritam-case-study">View case study</button>' +
+        '<a class="proj-cta proj-cta--secondary" href="https://prasanjeet51.github.io/the-ghritam-cafe-menu" target="_blank" rel="noopener">Open live site ↗</a></div></div></article>' +
+        '<article class="proj">' +
+        '<a class="proj-shot" href="https://mttbihar.com" target="_blank" rel="noopener"><img src="assets/mtt.webp" alt="Mithila Tour and Travels cab booking form" loading="lazy"></a>' +
+        '<div class="proj-body"><span class="proj-idx">03</span><h3>Mithila Tour and Travels</h3>' +
+        '<p>How a Bihar cab-booking flow was simplified around WhatsApp confirmation and no advance payment.</p>' +
+        '<div class="proj-actions"><button type="button" class="proj-cta" data-open="mtt-case-study">View case study</button>' +
+        '<a class="proj-cta proj-cta--secondary" href="https://mttbihar.com" target="_blank" rel="noopener">Open live site ↗</a></div></div></article>'
+    },
+    "mtt-case-study": {
+      subtitle: "Mithila Tour and Travels — cab booking without an app or advance payment.",
+      strip: "CASE STUDY / MTT",
+      count: "01 PROJECT",
+      accent: "#72AC43",
+      body:
+        '<p><strong>The problem.</strong> Customers needed a simple way to request Bihar cab trips without installing an app, creating an account or paying in advance.</p>' +
+        '<p><strong>The build.</strong> A mobile-first booking page for Mini, Sedan, SUV and Traveller options. Customers choose one-way, round-trip or local travel, enter pickup and drop locations, date, time and phone number, then send the complete request on WhatsApp.</p>' +
+        '<h3>Decisions</h3>' +
+        '<ol class="process-list">' +
+        '<li><strong>WhatsApp confirmation instead of online payment.</strong> Fare is confirmed directly with the operator, so the site does not need payment processing or a booking database.</li>' +
+        '<li><strong>No fixed public prices.</strong> Cab fares vary by route, vehicle and trip type; showing an inaccurate price would create disputes.</li>' +
+        '<li><strong>Editable date and time.</strong> The form starts with the current date and time, but customers can change both before sending.</li>' +
+        '<li><strong>Location assistance.</strong> OpenStreetMap Nominatim supports location search and reverse geocoding without a paid maps service.</li>' +
+        '</ol>' +
+        '<p><strong>Outcome.</strong> The booking site is live at mttbihar.com with eight popular Bihar routes and a direct WhatsApp handoff.</p>' +
+        '<div class="proj-actions">' +
+        '<a class="proj-cta" href="https://mttbihar.com" target="_blank" rel="noopener">Open live site ↗</a>' +
+        '<a class="proj-cta proj-cta--secondary" href="https://github.com/prasanjeet51/mithila-tour-travels" target="_blank" rel="noopener">View code ↗</a></div>'
     },
     contact: {
       subtitle: "The fastest way to reach me is email.",
@@ -1095,7 +1141,7 @@ body:has(.modal[open]) { overflow: hidden; }
         '<li><button type="button" class="index-key" data-open="about" data-accent="#F8A91F"><span class="index-glyph">O</span><span class="index-label">About</span></button></li>' +
         '<li><button type="button" class="index-key" data-open="process" data-accent="#E8B77D"><span class="index-glyph">R</span><span class="index-label">Data Quality</span></button></li>' +
         '<li><button type="button" class="index-key" data-open="stack" data-accent="#4E9A51"><span class="index-glyph">T</span><span class="index-label">Stack</span></button></li>' +
-        '<li><button type="button" class="index-key" data-open="casestudy" data-accent="#72AC43"><span class="index-glyph">F</span><span class="index-label">Case Study</span></button></li>' +
+        '<li><button type="button" class="index-key" data-open="casestudy" data-accent="#72AC43"><span class="index-glyph">F</span><span class="index-label">Case Studies</span></button></li>' +
         '<li><button type="button" class="index-key" data-action="github"><span class="index-glyph">O</span><span class="index-label">GitHub</span></button></li>' +
         '<li><button type="button" class="index-key" data-action="live"><span class="index-glyph">L</span><span class="index-label">Live — Ghritam</span></button></li>' +
         '<li><button type="button" class="index-key" data-open="index" data-accent="#EC6426"><span class="index-glyph">I</span><span class="index-label">Index</span></button></li>' +
