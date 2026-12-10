@@ -63,7 +63,7 @@ a { color: var(--orange); }
 .main-nav button {
   background: none;
   border: 0;
-  padding: 4px 2px;
+  padding: 12px 4px; min-height:44px;
   font: inherit;
   font-size: 1rem;
   color: var(--page-text);
@@ -148,7 +148,7 @@ a { color: var(--orange); }
 .proj-shot--metrics { display:flex; flex-direction:column; justify-content:center; gap:8px; padding:18px; background:linear-gradient(145deg,#14532d,#365314); color:#fff; text-decoration:none; }
 .proj-shot--metrics strong { font-size:2rem; line-height:1; }
 .proj-shot--metrics span { color:#dbeafe; font-size:.9rem; }
-.key::after { content:""; position:absolute; inset:-10px; }
+.key::after { content:""; position:absolute; inset:-4px; }
 
 /* ============ Device ============ */
 .device-section { margin: 6px 0 0; }
@@ -426,8 +426,8 @@ body:has(.modal[open]) { overflow: hidden; }
   float: right;
   top: 14px;
   z-index: 2;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid #44444A;
   background: none;
@@ -437,7 +437,7 @@ body:has(.modal[open]) { overflow: hidden; }
   cursor: pointer;
 }
 .modal-close:hover { border-color: var(--orange); color: var(--orange); }
-.modal-subtitle { margin: 0 0 18px; color: var(--muted); }
+.modal-subtitle { margin: 0 0 18px; color: var(--muted); font-size:1.05rem; font-weight:600; }
 .modal-body p { line-height: 1.65; color: #D8D8D3; margin: 0 0 12px; }
 .modal-body p a, .modal-body li a { color: var(--accent); }
 .modal-body p a:hover, .modal-body li a:hover { filter: brightness(1.25); }
@@ -490,7 +490,7 @@ body:has(.modal[open]) { overflow: hidden; }
 }
 .proj-cta {
   display: inline-block;
-  padding: 9px 14px;
+  padding: 12px 14px; min-height:44px;
   border-radius: 8px;
   font-weight: 600;
   text-decoration: none;
@@ -591,7 +591,10 @@ body:has(.modal[open]) { overflow: hidden; }
 /* ============ Responsive ============ */
 @media (max-width: 700px) {
   .key-sub { display: none; }
+  .mobile-actions { display:flex !important; }
 }
+.mobile-actions { display:none; justify-content:center; flex-wrap:wrap; gap:10px; margin:18px 0 0; }
+.mobile-actions button, .mobile-actions a { min-height:44px; padding:10px 14px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--page-text); font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
 @media (max-width: 640px) {
   .page { padding: 0 16px; }
   .main-nav { flex: 1 1 100%; order: 3; justify-content: center; gap: 20px; }
@@ -631,14 +634,15 @@ body:has(.modal[open]) { overflow: hidden; }
 
   <main>
     <section class="intro" aria-labelledby="intro-heading">
-      <p class="availability"><span class="avail-dot" aria-hidden="true"></span>Open to LLM data and junior engineering roles</p>
+      <p class="availability"><span class="avail-dot" aria-hidden="true"></span>Open to LLM data annotation and dataset-quality roles</p>
       <h1 id="intro-heading">Kumar Prasanjeet</h1>
       <p class="specialty">LLM data annotation and dataset quality</p>
       <p class="tagline">I review text and image samples for AI safety and build Python and SQL workflows for dataset quality. My dashboard shows how I analyze annotator agreement and validate dataset splits using synthetic data.</p>
+      <p class="name-hint">Data Annotator at Han Digital · 1,500+ prompts · 200+ images · 600-sample agreement dashboard</p>
       <div class="intro-actions">
-        <button type="button" class="intro-action intro-action--primary" data-open-section="work">View selected work</button>
-        <a class="intro-action intro-action--secondary" href="assets/kumar-prasanjeet-resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
-        <button type="button" class="intro-action intro-action--secondary" data-open-section="dashboard-case-study">Dashboard case study</button>
+        <button type="button" class="intro-action intro-action--primary" data-open-section="dashboard-case-study">Dashboard case study</button>
+        <a class="intro-action intro-action--secondary" href="assets/kumar-prasanjeet-resume.pdf" target="_blank" rel="noopener">LLM dataset résumé (PDF)</a>
+        <button type="button" class="intro-action intro-action--secondary" data-open-section="work">View selected work</button>
       </div>
     </section>
 
@@ -648,7 +652,7 @@ body:has(.modal[open]) { overflow: hidden; }
 
         <div class="screen" aria-live="off">
           <div class="screen-meta">
-            <span>KUMAR / CREATIVE INDEX</span>
+            <span>KUMAR / DATA QUALITY INDEX</span>
             <span class="screen-status" id="screen-status">READY</span>
           </div>
           <h2 class="screen-title" id="screen-title" aria-label="Kumar's portfolio"><span id="title-text"></span><span class="caret" aria-hidden="true"></span></h2>
@@ -656,7 +660,7 @@ body:has(.modal[open]) { overflow: hidden; }
         </div>
 
         <!-- Top row: P O R T F -->
-        <button type="button" class="key key--top" data-destination="work" data-title="Selected Work" data-desc="Live products I've designed and shipped." data-accent="#EC6426" style="--face:#EC6426;--base:#AD4017;--ink:#66271B;left:19.60%;top:51.27%;width:10.16%;height:12.70%;" aria-label="P — Selected Work">
+        <button type="button" class="key key--top" data-destination="work" data-title="Selected Work" data-desc="Dataset quality and live business systems." data-accent="#EC6426" style="--face:#EC6426;--base:#AD4017;--ink:#66271B;left:19.60%;top:51.27%;width:10.16%;height:12.70%;" aria-label="P — Selected Work">
           <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">P</span><span class="key-sub">SELECTED WORK</span></span></span>
         </button>
         <button type="button" class="key key--top" data-destination="about" data-title="About" data-desc="LLM data annotation and dataset quality." data-accent="#F8A91F" style="--face:#F8A91F;--base:#BC7512;--ink:#66271B;left:32.68%;top:50.29%;width:10.16%;height:12.70%;" aria-label="O — About me">
@@ -665,7 +669,7 @@ body:has(.modal[open]) { overflow: hidden; }
         <button type="button" class="key key--top" data-destination="process" data-title="Data Quality" data-desc="How I check annotation and dataset quality." data-accent="#E8B77D" style="--face:#FDE3CF;--base:#CAA58A;--ink:#66271B;left:45.83%;top:49.32%;width:10.16%;height:12.70%;" aria-label="R — Data quality">
           <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">R</span><span class="key-sub">DATA QUALITY</span></span></span>
         </button>
-        <button type="button" class="key key--top" data-destination="stack" data-title="Stack" data-desc="What the two live sites are built with." data-accent="#4E9A51" style="--face:#2E573A;--base:#193A23;--ink:#FDE3CF;left:58.85%;top:48.24%;width:10.16%;height:12.70%;" aria-label="T — Stack">
+        <button type="button" class="key key--top" data-destination="stack" data-title="Stack" data-desc="Tools behind the dashboard and live sites." data-accent="#4E9A51" style="--face:#2E573A;--base:#193A23;--ink:#FDE3CF;left:58.85%;top:48.24%;width:10.16%;height:12.70%;" aria-label="T — Stack">
           <span class="key-lift" aria-hidden="true"><span class="key-face"><span class="key-glyph">T</span><span class="key-sub">STACK</span></span></span>
         </button>
         <button type="button" class="key key--top" data-destination="casestudy" data-title="Case Studies" data-desc="Problem, decisions and outcome for all three projects." data-accent="#72AC43" style="--face:#72AC43;--base:#487A26;--ink:#66271B;left:72.01%;top:47.17%;width:10.16%;height:12.70%;" aria-label="F — Case studies">
@@ -696,6 +700,12 @@ body:has(.modal[open]) { overflow: hidden; }
       </div>
     </section>
 
+    <nav class="mobile-actions" aria-label="Portfolio shortcuts">
+      <button type="button" data-open-section="work">Work</button>
+      <button type="button" data-open-section="casestudy">Case Studies</button>
+      <a href="assets/kumar-prasanjeet-resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <a href="#contact">Contact</a>
+    </nav>
     <p class="credibility"><span><strong>1,500+</strong> prompts annotated</span><span class="cred-sep">·</span><span><strong>200+</strong> images reviewed</span><span class="cred-sep">·</span><span><strong>600</strong> synthetic samples analyzed</span><span class="cred-sep">·</span><span><strong>2</strong> businesses online</span></p>
 
     <section class="contact" id="contact" aria-labelledby="contact-heading">
@@ -712,11 +722,11 @@ body:has(.modal[open]) { overflow: hidden; }
   <footer class="site-footer">&copy; 2026 Kumar Prasanjeet &middot; Muzaffarpur, Bihar</footer>
 </div>
 
-<dialog class="modal" id="section-dialog" aria-labelledby="modal-strip-left">
+<dialog class="modal" id="section-dialog" aria-labelledby="modal-subtitle">
   <div class="modal-inner">
     <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
     <div class="panel-strip"><span id="modal-strip-left"></span><span id="modal-strip-right"></span></div>
-    <p class="modal-subtitle" id="modal-subtitle"></p>
+    <h2 class="modal-subtitle" id="modal-subtitle"></h2>
     <div class="modal-body" id="modal-body"></div>
   </div>
 </dialog>
@@ -751,7 +761,7 @@ body:has(.modal[open]) { overflow: hidden; }
   var statusEl = document.getElementById("screen-status");
   var dialog = document.getElementById("section-dialog");
 
-  var welcomeTitle = getDisplayName() + "'s portfolio";
+  var welcomeTitle = "Kumar's portfolio";
   var currentTitle = "";
   var typeTimer = null;
   var restoreTimer = null;
@@ -978,6 +988,7 @@ body:has(.modal[open]) { overflow: hidden; }
         '<ul class="chips"><li>HTML</li><li>CSS</li><li>Vanilla JS</li><li>GitHub Pages</li></ul>' +
         '<div class="proj-actions">' +
         '<a class="proj-cta" href="https://prasanjeet51.github.io/the-ghritam-cafe-menu" target="_blank" rel="noopener">Open live site ↗</a>' +
+        '<button type="button" class="proj-cta proj-cta--secondary" data-open="ghritam-case-study">View case study</button>' +
         '<a class="proj-cta proj-cta--secondary" href="https://github.com/prasanjeet51/the-ghritam-cafe-menu" target="_blank" rel="noopener">View code ↗</a></div></div></article>' +
         '<article class="proj">' +
         '<a class="proj-shot" href="https://mttbihar.com" target="_blank" rel="noopener">' +
@@ -1181,6 +1192,7 @@ body:has(.modal[open]) { overflow: hidden; }
     stripRight.textContent = section.count;
     modalSubtitle.textContent = section.subtitle;
     modalBody.innerHTML = section.body;
+    dialog.scrollTop = 0;
     if (!dialog.open) dialog.showModal();
     modalClose.focus();
   }
