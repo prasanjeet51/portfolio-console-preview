@@ -1014,24 +1014,28 @@ body:has(.modal[open]) { overflow: hidden; }
         '</ol>'
     },
     stack: {
-      subtitle: "What the two live sites are built with.",
+      subtitle: "Tools used across the dashboard and live business sites.",
       strip: "T / STACK",
-      count: "02 GROUPS",
+      count: "03 GROUPS",
       accent: "#4E9A51",
       body:
-        '<div class="stack-group"><h3>Shipped with</h3>' +
+        '<div class="stack-group"><h3>Data and AI quality</h3>' +
         '<ul class="services-list">' +
-        '<li>HTML, CSS, vanilla JavaScript — no framework, no build step, no backend.</li>' +
-        '<li>GitHub Pages (Ghritam) and Netlify (MTT) for hosting.</li>' +
-        '<li>OpenStreetMap Nominatim API for location autocomplete and reverse geocoding (MTT).</li>' +
-        '<li>WhatsApp deep links (wa.me) for orders and bookings; Google Fonts for type.</li>' +
+        '<li>Python and SQL for annotation-agreement analysis and dataset checks.</li>' +
+        '<li>Synthetic-data workflows, versioned splits and leakage checks.</li>' +
+        '<li>Multimodal annotation, severity scoring and AI-safety categories.</li>' +
+        '</ul></div>' +
+        '<div class="stack-group"><h3>Web delivery</h3>' +
+        '<ul class="services-list">' +
+        '<li>HTML, CSS and vanilla JavaScript.</li>' +
+        '<li>GitHub Pages and Netlify for hosting.</li>' +
+        '<li>WhatsApp deep links for orders and bookings.</li>' +
+        '<li>OpenStreetMap Nominatim API for location search and reverse geocoding.</li>' +
         '</ul></div>' +
         '<div class="stack-group"><h3>Learning</h3>' +
         '<ul class="services-list">' +
-        '<li>SQL and Python — the data-analyst sprint (joins, GROUP BY, window functions).</li>' +
-        '<li>AI engineering — building with OpenRouter models and reading the shipped code.</li>' +
-        '</ul></div>' +
-        '<p class="stack-note">[DRAFT — Liam, confirm the &ldquo;Learning&rdquo; list is right before a hirer reads it.]</p>'
+        '<li>Deeper Python, SQL and AI-engineering practice, including OpenRouter models.</li>' +
+        '</ul></div>'
     },
     "dashboard-case-study": {
       subtitle: "AI Safety Annotation Quality Dashboard — synthetic data, reproducible checks.",
