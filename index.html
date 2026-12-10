@@ -1134,7 +1134,6 @@ body:has(.modal[open]) { overflow: hidden; }
     modalSubtitle.textContent = section.subtitle;
     modalBody.innerHTML = section.body;
     if (!dialog.open) dialog.showModal();
-    if (window.history && window.history.replaceState) window.history.replaceState(null, "", "#" + name);
     modalClose.focus();
   }
 
@@ -1246,7 +1245,12 @@ body:has(.modal[open]) { overflow: hidden; }
   });
   function openFromHash() {
     var name = (window.location.hash || "").slice(1);
-    if (SECTIONS[name]) openSection(name, null);
+    if (SECTIONS[name]) {
+      openSection(name, null);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    }
   }
   window.addEventListener("hashchange", openFromHash);
 
