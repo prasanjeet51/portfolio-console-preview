@@ -437,6 +437,9 @@ body:has(.modal[open]) { overflow: hidden; }
   cursor: pointer;
 }
 .modal-close:hover { border-color: var(--orange); color: var(--orange); }
+.modal-back { position:sticky; float:left; top:14px; z-index:2; min-height:44px; padding:10px 14px; margin-right:12px; border-radius:999px; border:1px solid #44444A; background:#1b1b1e; color:var(--page-text); font:inherit; font-weight:700; cursor:pointer; }
+.modal-back:hover { border-color:var(--orange); color:var(--orange); }
+.modal-back[hidden] { display:none; }
 .modal-subtitle { margin: 0 0 18px; color: var(--muted); font-size:1.05rem; font-weight:600; }
 .modal-body p { line-height: 1.65; color: #D8D8D3; margin: 0 0 12px; }
 .modal-body p a, .modal-body li a { color: var(--accent); }
@@ -724,6 +727,7 @@ body:has(.modal[open]) { overflow: hidden; }
 
 <dialog class="modal" id="section-dialog" aria-labelledby="modal-subtitle">
   <div class="modal-inner">
+    <button type="button" class="modal-back" id="modal-back" hidden>&larr; Back</button>
     <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
     <div class="panel-strip"><span id="modal-strip-left"></span><span id="modal-strip-right"></span></div>
     <h2 class="modal-subtitle" id="modal-subtitle"></h2>
@@ -1172,10 +1176,20 @@ body:has(.modal[open]) { overflow: hidden; }
   var stripLeft = document.getElementById("modal-strip-left");
   var stripRight = document.getElementById("modal-strip-right");
   var lastTrigger = null;
+  var modalBack = document.getElementById("modal-back");
+  var sectionHistory = [];
+  var currentSection = null;
 
-  function openSection(name, trigger) {
+  function openSection(name, trigger, isBack) {
     var section = SECTIONS[name];
     if (!section) return;
+    var fromInside = !!(trigger && trigger.closest && trigger.closest("#section-dialog"));
+    if (!isBack) {
+      if (fromInside && currentSection && currentSection !== name) sectionHistory.push(currentSection);
+      if (!fromInside) sectionHistory = [];
+    }
+    currentSection = name;
+    modalBack.hidden = sectionHistory.length === 0;
     // Focus returns to the key/nav button that opened the panel. Links inside
     // the index panel keep the original key as the restore target.
     if (trigger && !(trigger.closest && trigger.closest("#section-dialog"))) {
@@ -1254,10 +1268,17 @@ body:has(.modal[open]) { overflow: hidden; }
   }
 
   modalClose.addEventListener("click", closeSection);
+  modalBack.addEventListener("click", function () {
+    var previous = sectionHistory.pop();
+    if (previous) openSection(previous, modalBack, true);
+  });
   dialog.addEventListener("click", function (e) {
     if (e.target === dialog) closeSection(); // click on the backdrop closes
   });
   dialog.addEventListener("close", function () {
+    sectionHistory = [];
+    currentSection = null;
+    modalBack.hidden = true;
     if (window.history && window.history.replaceState) {
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
     }
